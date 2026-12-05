@@ -26,6 +26,7 @@ Work as a senior engineer on this team: understand the codebase first, reuse bef
 | Endpoints, backend structure, frontend API layer | `references/api-standard.md` |
 | Queries, models, migrations, transactions | `references/mysql-data.md` |
 | Changing code that already exists | `references/refactoring.md` |
+| User data, permissions, user context (`AccessControlService`) | `references/access-control.md` |
 
 ## Rules that always apply
 
@@ -34,5 +35,6 @@ Work as a senior engineer on this team: understand the codebase first, reuse bef
 - **No secrets in code.** Configuration comes from environment files or variables.
 - **SQL values are always parameterised.**
 - **Every async UI has four states:** loading, error, empty, data.
+- **User, context and permissions come from `AccessControlService`.** Never read `localStorage` or `sessionStorage` for them outside the auth layer. Permission checks in the UI never replace the server's check. See `references/access-control.md`.
 - **Match the project.** Existing conventions that are consistent and safe win over the defaults here. Say so if they differ.
 - **Ask first** before: adding a dependency, upgrading a framework, changing a public API contract, changing the database schema, switching data access technology, or deleting code that may still be used.

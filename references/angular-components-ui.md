@@ -20,6 +20,11 @@ Do not mix Bootstrap or Tailwind component styles into Material controls, and do
 - Content projection over a growing list of boolean inputs.
 - Subscriptions: prefer `async` pipe or signals. Any manual subscribe must be torn down. Never nest subscribes; use `switchMap`, `concatMap`, `exhaustMap` by intent.
 
+## Listing pages
+- Every list has the same toolbar: a Rows dropdown (10, 100, 500, 1000; default 10) on the left and a search box on the right. Use it on every new list, and move existing lists to it when you change them. Full markup and states: `erp-ui-ux` `references/listing-pages.md`.
+- Do not add page-specific toolbar class names or a second search box.
+- Dropdowns with search use `app-mat-form-select-filter` (see `erp-ui-ux` `references/dropdowns.md`).
+
 ## Forms
 - Typed reactive forms. Validators in `shared/validators`. One shared way to show field errors.
 - Disable or guard submit while a request is in flight.
